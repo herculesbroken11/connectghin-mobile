@@ -26,7 +26,7 @@ Encrypt in transit: HTTPS to `api.connectghin.com` (release). Classification of 
 
 - Foreground / when-in-use only
 - No `ACCESS_BACKGROUND_LOCATION`
-- Precise + approximate permissions declared for nearby golfers
+- Only the approximate location permission is declared, for nearby golfers
 
 ## Manual Play Console decisions
 
