@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../app/design_tokens.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_user_message.dart';
 import '../../core/widgets/cg_brand_header.dart';
 import '../../core/widgets/cg_empty_state.dart';
@@ -83,7 +84,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       final raw = await api.candidates(
         t,
         verifiedOnly: _verifiedOnly ? true : null,
-        handicapMin: 0,
         handicapMax: _maxHandicap >= 36 ? null : _maxHandicap,
         maxDistanceMiles: _distance >= 100 ? null : _distance,
         skillLevel: _playStyle == 'Any' ? null : _playStyle,
@@ -705,7 +705,7 @@ class _GolferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ageStr = golfer.age != null ? ', ${golfer.age}' : '';
-    final hcp = golfer.handicap != null ? '${golfer.handicap} HCP' : null;
+    final hcp = golfer.handicap != null ? '${formatHandicap(golfer.handicap!)} HCP' : null;
     final img = golfer.imageUrl;
     final course =
         (golfer.homeCourse != null && golfer.homeCourse!.trim().isNotEmpty)

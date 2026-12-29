@@ -11,7 +11,9 @@ import '../../app/design_tokens.dart';
 import '../../core/places/google_places_api.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_user_message.dart';
+import '../../core/widgets/cg_handicap_field.dart';
 import '../../core/widgets/cg_primary_button.dart';
 import '../../core/widgets/cg_responsive_container.dart';
 import '../../core/widgets/cg_text_field.dart';
@@ -494,7 +496,7 @@ class _OnboardingGolfScreenState extends State<OnboardingGolfScreen> {
     }
     setState(() => _saving = true);
     try {
-      final h = double.tryParse(_handicap.text.trim());
+      final h = parseHandicapInput(_handicap.text);
       final body = <String, dynamic>{
         if (h != null) 'handicap': h,
         if (_homeCourse.text.trim().isNotEmpty)
@@ -544,11 +546,9 @@ class _OnboardingGolfScreenState extends State<OnboardingGolfScreen> {
         children: [
           CgLabeledField(
             label: 'Handicap Index',
-            child: CgTextField(
+            child: CgHandicapField(
               controller: _handicap,
               hint: 'e.g., 12.5',
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
             ),
           ),
           const SizedBox(height: 20),

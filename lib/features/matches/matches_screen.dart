@@ -8,6 +8,7 @@ import '../../app/design_tokens.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
 import '../../core/formatting/relative_time.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_user_message.dart';
 import '../../core/widgets/cg_brand_header.dart';
 import '../../core/widgets/cg_empty_state.dart';
@@ -501,7 +502,7 @@ class _MatchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = row.card;
     final nameAge = c.age != null ? '${c.displayName} ${c.age}' : c.displayName;
-    final hcp = c.handicap != null ? '${c.handicap} HCP' : null;
+    final hcp = c.handicap != null ? '${formatHandicap(c.handicap!)} HCP' : null;
     final unread = row.hasUnread;
 
     return Material(

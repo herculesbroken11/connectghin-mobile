@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../app/design_tokens.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/legal/terms_acceptance_gate.dart';
 import '../../core/network/api_image_url.dart';
 import '../../core/network/api_user_message.dart';
@@ -16,6 +17,7 @@ import '../../core/widgets/cg_primary_button.dart';
 import '../../core/widgets/cg_text_field.dart';
 import '../matches/data/matches_api.dart';
 import '../messages/data/messages_api.dart';
+import '../../core/widgets/cg_handicap_field.dart';
 import '../../core/widgets/cg_handicap_verified_badge.dart';
 import '../../core/widgets/cg_player_ratings_profile_section.dart';
 import '../../core/widgets/cg_premium_badge.dart';
@@ -374,8 +376,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String _hcpLabel() {
     final h = _card?.handicap;
     if (h == null) return 'HCP';
-    final t = h.toStringAsFixed(1);
-    return '$t HCP';
+    return '${formatHandicap(h)} HCP';
   }
 
   @override
@@ -1332,8 +1333,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       _state.text = j['state'] as String? ?? '';
       final age = j['age'];
       _age.text = age == null ? '' : '$age';
-      final h = j['handicap'];
-      _handicap.text = h == null ? '' : h.toString();
+      final h = ApiGolferCard.parseDecimal(j['handicap']);
+      _handicap.text = h == null ? '' : formatHandicap(h);
       _lookingFor.text = j['lookingFor'] as String? ?? '';
       _drinking.text = j['drinkingPreference'] as String? ?? '';
       _smoking.text = j['smokingPreference'] as String? ?? '';
@@ -1368,7 +1369,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     put('musicPreference', _music.text);
     final ageParsed = int.tryParse(_age.text.trim());
     if (ageParsed != null) body['age'] = ageParsed;
-    final hParsed = double.tryParse(_handicap.text.trim());
+    final hParsed = parseHandicapInput(_handicap.text);
     if (hParsed != null) body['handicap'] = hParsed;
 
     setState(() => _saving = true);
@@ -1429,6 +1430,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     child: CgTextField(controller: _state, hint: 'CA')),
                 const SizedBox(height: 20),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: CgLabeledField(
@@ -1443,11 +1445,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     Expanded(
                       child: CgLabeledField(
                         label: 'Handicap',
-                        child: CgTextField(
-                            controller: _handicap,
-                            hint: '12.5',
-                            keyboardType: const TextInputType.numberWithOptions(
-                                decimal: true)),
+                        child: CgHandicapField(
+                            controller: _handicap, hint: '12.5'),
                       ),
                     ),
                   ],
@@ -1740,7 +1739,7 @@ class _ViewProfileScreenState extends State<ViewProfileScreen> {
     final photos = d.photoUrls.isNotEmpty ? d.photoUrls : <String>[];
     final headerHeight = MediaQuery.sizeOf(context).height * 0.44;
     final ageStr = d.age != null ? ', ${d.age}' : '';
-    final hcpStr = d.handicap != null ? '${d.handicap} HCP' : null;
+    final hcpStr = d.handicap != null ? '${formatHandicap(d.handicap!)} HCP' : null;
     final prefs = _preferenceRows(d);
     final myUserId = context.watch<AuthSession>().userId;
     final isOwnProfile = myUserId != null && myUserId == widget.userId;

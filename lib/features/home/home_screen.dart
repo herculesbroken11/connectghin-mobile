@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../../app/design_tokens.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_user_message.dart';
 import '../../core/premium/effective_premium.dart';
 import '../../core/widgets/cg_app_logo.dart';
@@ -513,7 +514,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   final m = _recent[i];
                   final img = m.imageUrl ?? '';
                   final ageStr = m.age != null ? '${m.age}' : '';
-                  final hcp = m.handicap != null ? '${m.handicap} HCP' : '';
+                  final hcp = m.handicap != null ? '${formatHandicap(m.handicap!)} HCP' : '';
                   return Material(
                     color: CgColors.white,
                     borderRadius: BorderRadius.circular(12),

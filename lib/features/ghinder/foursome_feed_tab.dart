@@ -10,6 +10,7 @@ import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
 import '../../core/constants/us_states.dart';
 import '../../core/formatting/relative_time.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/api_user_message.dart';
 import '../../core/legal/terms_acceptance_gate.dart';
@@ -528,7 +529,7 @@ class _FoursomePostCard extends StatelessWidget {
                     ),
                     if (p.posterHandicap != null)
                       Text(
-                        '${p.posterHandicap} HCP',
+                        '${formatHandicap(p.posterHandicap!)} HCP',
                         style: const TextStyle(
                             fontSize: 13, color: CgColors.gray600),
                       ),

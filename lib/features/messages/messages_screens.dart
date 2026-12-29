@@ -10,6 +10,7 @@ import '../../app/design_tokens.dart';
 import '../../app/router/app_paths.dart';
 import '../../app/session/auth_session.dart';
 import '../../core/formatting/relative_time.dart';
+import '../../core/golf/handicap.dart';
 import '../../core/network/api_user_message.dart';
 import '../../data/api_profile.dart';
 import '../../core/widgets/cg_empty_state.dart';
@@ -528,7 +529,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
         if (detail != null) {
           _titleName = detail.displayName.trim().isNotEmpty ? detail.displayName : _titleName;
           _titleAgeSuffix = detail.age != null ? ', ${detail.age}' : null;
-          _subtitleHcp = detail.handicap != null ? '${detail.handicap} HCP' : null;
+          _subtitleHcp = detail.handicap != null ? '${formatHandicap(detail.handicap!)} HCP' : null;
           _avatarUrl = detail.photoUrls.isNotEmpty ? detail.photoUrls.first : _avatarUrl;
           _peerVerified = detail.verified;
         } else if (card != null) {
@@ -542,7 +543,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     final name = card.displayName.trim();
     if (name.isNotEmpty) _titleName = name;
     _titleAgeSuffix = card.age != null ? ', ${card.age}' : null;
-    _subtitleHcp = card.handicap != null ? '${card.handicap} HCP' : null;
+    _subtitleHcp = card.handicap != null ? '${formatHandicap(card.handicap!)} HCP' : null;
     _avatarUrl = card.imageUrl;
     _peerVerified = card.verified;
   }
